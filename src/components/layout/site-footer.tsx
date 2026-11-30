@@ -11,6 +11,7 @@ import {
   navLinks,
   profile,
 } from "@/data/portfolio";
+import { HoverLetters } from "@/components/motion/hover-letters";
 
 /**
  * Site footer — redesigned (voice-note feedback, 23 Nov 2026: the
@@ -187,12 +188,16 @@ export async function SiteFooter() {
         </div>
       </div>
       {/* Big faded wordmark — signature presence above the bottom
-          bar, deliberately low-contrast so it stays a backdrop. */}
+          bar, deliberately low-contrast so it stays a backdrop.
+          Per-letter hover (30 Nov 2026, Haider's word, from the
+          Agentware wordmark): the letter under the cursor tilts,
+          turns lime, and lifts up — the faded letters light up
+          one at a time. */}
       <p
         aria-hidden="true"
         className="mx-auto max-w-5xl px-4 text-center text-[13vw] leading-none font-bold tracking-tight text-on-navy/10 select-none sm:px-6 md:text-8xl"
       >
-        HAIDER ZAMAN
+        <HoverLetters text="HAIDER ZAMAN" />
       </p>
       <div className="border-t border-border">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-4 text-xs text-on-navy/60 sm:px-6">

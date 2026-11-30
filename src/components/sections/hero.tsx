@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { HoverBrackets } from "@/components/motion/hover-brackets";
+import { HoverLetters } from "@/components/motion/hover-letters";
 import { heroIntro, profile } from "@/data/portfolio";
 import { StatsGrid } from "@/components/sections/stats";
 import { Button } from "@/components/ui/button";
@@ -25,7 +26,7 @@ import { Button } from "@/components/ui/button";
 export function Hero() {
   return (
     <section className="mx-auto max-w-5xl px-4 pb-16 pt-12 sm:px-6 sm:pt-16">
-      <div className="grid items-start gap-10 md:grid-cols-[1fr_320px]">
+      <div className="grid items-start gap-10 md:grid-cols-[1fr_400px]">
         <div>
           {/* The "Seeking opportunities" pill used to sit here; it
               was removed 27 Nov 2026 on Haider's word (voice note)
@@ -37,7 +38,10 @@ export function Hero() {
               {profile.roleLine}
             </p>
             <h1 className="mt-3 text-6xl font-extrabold leading-[1.02] tracking-tight text-navy sm:text-7xl">
-              Haider Zaman
+              {/* Per-letter hover (30 Nov 2026, Haider's word, from
+                  the Agentware wordmark): the letter under the
+                  cursor tilts, turns lime, and lifts up. */}
+              <HoverLetters text="Haider Zaman" />
             </h1>
           </div>
           <div className="hero-enter" style={{ animationDelay: "0.16s" }}>
@@ -178,14 +182,17 @@ export function Hero() {
         </div>
 
         <div
-          className="hero-enter mx-auto w-full max-w-[320px]"
+          className="hero-enter mx-auto w-full max-w-[400px]"
           style={{ animationDelay: "0.16s" }}
         >
           {/* No card frame: the photo is a background-free cutout
               that floats on the cream page, lifted by a soft
               drop-shadow (photo-shadow) — no border, no box.
-              Enlarged 27 Nov 2026 on Haider's word (voice note):
-              at 280px it read as too small. */}
+              Enlarged 27 Nov 2026 (280px -> 320px) and again
+              30 Nov 2026 (320px -> 400px, plus a tighter crop:
+              the person now fills ~83% of the frame instead of
+              ~73%) — Haider's word both times, it still read as
+              too small relative to the page. */}
           <Image
             src="/images/haider-zaman.png"
             alt="Haider Zaman — .NET Backend Developer, Multan, Pakistan"
@@ -193,7 +200,7 @@ export function Hero() {
             height={700}
             priority
             quality={70}
-            sizes="(max-width: 768px) 320px, 320px"
+            sizes="(max-width: 768px) 400px, 400px"
             className="photo-shadow aspect-[4/5] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
           />
           <p className="mt-3 text-center text-sm font-medium text-navy">
