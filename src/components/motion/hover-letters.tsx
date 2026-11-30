@@ -1,3 +1,5 @@
+import { Fragment } from "react";
+
 /**
  * HoverLetters — per-character hover for a display name.
  *
@@ -29,17 +31,23 @@ export function HoverLetters({
     <span className={className}>
       <span aria-hidden="true">
         {words.map((word, wi) => (
-          <span key={wi} className="inline-block whitespace-nowrap">
-            {word.split("").map((ch, ci) => (
-              <span
-                key={ci}
-                className="inline-block transition-all duration-200 ease-out hover:-translate-y-2 hover:-rotate-6 hover:text-lime"
-              >
-                {ch}
-              </span>
-            ))}
+          <Fragment key={wi}>
+            <span className="inline-block whitespace-nowrap">
+              {word.split("").map((ch, ci) => (
+                <span
+                  key={ci}
+                  className="inline-block transition-all duration-200 ease-out hover:-translate-y-2 hover:-rotate-6 hover:text-lime"
+                >
+                  {ch}
+                </span>
+              ))}
+            </span>
+            {/* The word space must sit BETWEEN the word spans, not
+                inside one: a trailing space at the end of an
+                inline-block collapses to nothing, which is why
+                the name first rendered as "HaiderZaman". */}
             {wi < words.length - 1 ? " " : null}
-          </span>
+          </Fragment>
         ))}
       </span>
       <span className="sr-only">{text}</span>
