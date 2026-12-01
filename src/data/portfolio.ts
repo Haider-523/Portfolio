@@ -729,9 +729,10 @@ export type CertificationItem = {
 };
 
 /**
- * Licenses & Certifications — all 18, in LinkedIn order, exactly as
- * LinkedIn shows them on 2026-11-17 (signed-in re-audit). LinkedIn
- * has NO separate Honors & Awards section — the ICPC items, the
+ * Licenses & Certifications — all 18, newest first (sorted
+ * chronologically 1 Dec 2026; they used to be in LinkedIn order,
+ * which reads as random). Dates are exactly as LinkedIn shows them
+ * on 2026-11-17 (signed-in re-audit). LinkedIn has NO separate Honors & Awards section — the ICPC items, the
  * Certificate of Merit and the Brand Scape appreciation all sit
  * under Licenses & Certifications there, so the old 6-awards +
  * 12-certifications split is dropped. Every item is verified and
@@ -750,15 +751,15 @@ export type CertificationItem = {
  */
 export const certifications: CertificationItem[] = [
   {
+    name: "Build and Deploy with GitHub Copilot",
+    issuer: "Microsoft Learn Student Ambassadors",
+    date: "Oct 2026",
+  },
+  {
     name: "AI & Laptop Optimization Workshops",
     issuer: "Muhammad Nawaz Shareef University of Agriculture, Multan",
     date: "Sep 2026",
     note: "Credential ID CBS-LSW-2026-019, CBS-NBW-2026-019.",
-  },
-  {
-    name: "Build and Deploy with GitHub Copilot",
-    issuer: "Microsoft Learn Student Ambassadors",
-    date: "Oct 2026",
   },
   {
     name: "AWS GameDay Hackathon 2026",
@@ -776,6 +777,16 @@ export const certifications: CertificationItem[] = [
     date: "May 2026",
   },
   {
+    name: "C# for .NET Developers",
+    issuer: "Board Infinity",
+    date: "May 2026",
+  },
+  {
+    name: "Certificate of Appreciation — Brand Scape",
+    issuer: "Air Business Circle",
+    date: "May 2026",
+  },
+  {
     name: "SOFTEC '26 Programming Competition Participation Certificate",
     issuer: "SOFTEC",
     date: "Apr 2026",
@@ -784,32 +795,6 @@ export const certifications: CertificationItem[] = [
     name: "CS50x Puzzle Day 2026 Participation Certificate",
     issuer: "CS50",
     date: "Apr 2026",
-  },
-  {
-    name: "C# for .NET Developers",
-    issuer: "Board Infinity",
-    date: "May 2026",
-  },
-  {
-    name: "Advanced Social Media Strategy Training and Certification",
-    issuer: "HP LIFE",
-    date: "Nov 2024",
-  },
-  {
-    name: "Certificate of Appreciation — Brand Scape",
-    issuer: "Air Business Circle",
-    date: "May 2026",
-  },
-  {
-    name: "Certificate of Merit",
-    issuer: "Workers Welfare School (Boys)",
-    date: "Dec 2022",
-    note: "1st position, 1st Year (I.C.S Group) Mid-Term Examination.",
-  },
-  {
-    name: "Rahyan-E-Karbala Wa Mohiban-E-Watan Scout Camp",
-    issuer: "Pakistan Boy Scouts Association",
-    date: "Sep 2020",
   },
   {
     name: "ICPC Asia Topi Regionals 2026",
@@ -843,6 +828,22 @@ export const certifications: CertificationItem[] = [
     issuer: "MNS University of Agriculture, Multan",
     date: "Dec 2024",
   },
+  {
+    name: "Advanced Social Media Strategy Training and Certification",
+    issuer: "HP LIFE",
+    date: "Nov 2024",
+  },
+  {
+    name: "Certificate of Merit",
+    issuer: "Workers Welfare School (Boys)",
+    date: "Dec 2022",
+    note: "1st position, 1st Year (I.C.S Group) Mid-Term Examination.",
+  },
+  {
+    name: "Rahyan-E-Karbala Wa Mohiban-E-Watan Scout Camp",
+    issuer: "Pakistan Boy Scouts Association",
+    date: "Sep 2020",
+    }
 ];
 
 /**

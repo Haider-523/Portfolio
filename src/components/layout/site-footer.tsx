@@ -170,10 +170,10 @@ export async function SiteFooter() {
                 href={profile.facebook}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-sm break-all text-on-navy/80 transition-colors hover:text-lime"
+                className="inline-flex items-center gap-2 text-sm text-on-navy/80 transition-colors hover:text-lime"
               >
                 <FacebookIcon className="size-4 shrink-0" />
-                facebook.com/profile.php?id=61563041495123
+                Facebook
               </a>
             </li>
             <li>

@@ -21,7 +21,7 @@ export function Services() {
     <Section id="services" labelledBy="services-heading">
       <SectionHeading
         eyebrow="Services"
-        num="01"
+        num="02"
         title="What I build"
         id="services-heading"
         description="Backend systems, databases and desktop apps — each one backed by a project on this site, not a claim."

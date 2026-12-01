@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { HoverLetters } from "@/components/motion/hover-letters";
 
 /**
  * Scroll reveal — no animation library, no JS bundle cost.
@@ -97,6 +98,7 @@ export function SectionHeading({
   size = "lg",
   id,
   num,
+  hoverLetters = false,
 }: {
   eyebrow: string;
   title: string;
@@ -110,6 +112,10 @@ export function SectionHeading({
       Agentware-inspired): rendered as "[ 01 — … ]" in the mono
       eyebrow. Omit it and the eyebrow is just "[ … ]". */
   num?: string;
+  /** Per-letter hover (the hero name's effect, 30 Nov 2026): each
+      letter tilts, turns lime and lifts on hover. Used on the About
+      page title so the name behaves like the hero name (1 Dec 2026). */
+  hoverLetters?: boolean;
 }) {
   const headingId = id ?? `${slugify(title)}-heading`;
   const Heading = level;
@@ -137,7 +143,7 @@ export function SectionHeading({
             : "mt-3 text-5xl font-extrabold tracking-tight text-navy sm:text-6xl sm:leading-[1.05]"
         }
       >
-        {title}
+        {hoverLetters ? <HoverLetters text={title} /> : title}
       </Heading>
       <span
         aria-hidden="true"

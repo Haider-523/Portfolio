@@ -46,13 +46,10 @@ export function Hero() {
           </div>
           <div className="hero-enter" style={{ animationDelay: "0.16s" }}>
             <p className="mt-4 max-w-xl text-xl font-medium leading-snug text-navy sm:text-2xl">
-              I build real, tested backend systems.
+              Production code for real clients.
             </p>
             <p className="mt-3 max-w-xl text-lg leading-relaxed text-muted">
               {heroIntro}
-            </p>
-            <p className="mt-4 text-sm font-medium text-muted">
-              {profile.location} · Remote
             </p>
           </div>
 
@@ -204,7 +201,7 @@ export function Hero() {
             className="photo-shadow aspect-[4/5] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
           />
           <p className="mt-3 text-center text-sm font-medium text-navy">
-            {profile.roleLine} · {profile.location}
+            {profile.location} · Remote
           </p>
         </div>
       </div>

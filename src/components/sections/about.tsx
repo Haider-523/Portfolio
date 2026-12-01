@@ -25,6 +25,7 @@ export function About() {
         title="Haider Zaman"
         level="h1"
         id="about-heading"
+        hoverLetters
       />
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_400px]">
         <Reveal delay={0.05}>
@@ -33,6 +34,33 @@ export function About() {
               <p key={p.slice(0, 24)}>{p}</p>
             ))}
           </div>
+          {/* Coding profiles (1 Dec 2026): the 300+ claim above names
+              the three platforms but linked to none of them. LeetCode
+              and Codeforces link to the live profiles; CodeChef has
+              no profile URL in the data, so it stays unlinked. The
+              per-platform counts are still unknown — only the 300+
+              total is verified — so no breakdown is claimed. */}
+          <p className="mt-6 text-sm text-muted">
+            Coding profiles:{" "}
+            <a
+              href={profile.leetcode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-accent transition-colors hover:text-accent-hover"
+            >
+              LeetCode
+            </a>
+            {" · "}
+            <a
+              href={profile.codeforces}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-accent transition-colors hover:text-accent-hover"
+            >
+              Codeforces
+            </a>
+            {" · CodeChef"}
+          </p>
           <p className="mt-6">
             <Link
               href="/projects"
@@ -56,7 +84,7 @@ export function About() {
             height={700}
             priority
             sizes="(max-width: 768px) 100vw, 400px"
-            className="photo-shadow aspect-[4/5] w-full rounded-xl object-cover object-top"
+            className="photo-shadow aspect-[4/5] w-full rounded-xl object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
           />
           <p className="mt-3 text-center text-sm text-muted">
             {profile.location}

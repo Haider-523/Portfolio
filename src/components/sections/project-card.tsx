@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { Tilt } from "@/components/motion/tilt";
 import { HoverBrackets } from "@/components/motion/hover-brackets";
-import { profile, type Project } from "@/data/portfolio";
+import { type Project } from "@/data/portfolio";
 
 /**
  * Typographic monogram for the card's visual half when a project has
@@ -36,75 +36,97 @@ function monogram(name: string): string {
  * an image fall back to the navy panel with the monogram.
  */
 export function ProjectCard({ project }: { project: Project }) {
+  const visualClassName =
+    "relative flex min-h-56 flex-col justify-end overflow-hidden bg-navy px-6 py-8 text-white sm:px-8 md:min-h-full";
+  /**
+   * The visual half's inner content, shared by the two wrappers
+   * below. The VIEW tag sits over the image (1 Dec 2026: it used
+   * to sit at the card's top-right, over the description, and
+   * covered its first lines on hover).
+   */
+  const visualInner = (
+    <>
+      <span
+        aria-hidden="true"
+        className="absolute right-4 top-4 z-10 rounded-full bg-lime px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-navy opacity-0 transition-opacity duration-200 group-hover:opacity-100"
+      >
+        VIEW ↗
+      </span>
+      {project.image ? (
+        <Image
+          src={project.image}
+          alt={project.imageAlt ?? `${project.name} dashboard`}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
+        />
+      ) : (
+        <span
+          aria-hidden="true"
+          className="absolute left-6 top-8 flex size-14 items-center justify-center rounded-lg bg-accent text-xl font-bold tracking-tight text-on-accent sm:left-8"
+        >
+          {monogram(project.name)}
+        </span>
+      )}
+      {project.imageSource === "mockup" ? (
+        <span className="absolute left-4 top-4 z-10 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
+          Mockup
+        </span>
+      ) : null}
+      {project.image ? (
+        <div
+          aria-hidden="true"
+          // Dark enough for the white overlay text (context +
+          // name) to read on light screenshots too — UniGuide's
+          // light-blue image left the "PRESENTED AT SOFTEC '26"
+          // label unreadable against its own headline (live
+          // visual check, 26 Nov), because the old gradient was
+          // only black/10 at the top.
+          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/35"
+        />
+      ) : null}
+      <div className="relative rounded-lg bg-navy px-4 py-3 shadow-lg">
+        <p className="text-xs font-semibold uppercase tracking-wide text-white/75">
+          {project.context}
+        </p>
+        <h3 className="mt-1 text-2xl font-semibold leading-tight tracking-tight">
+          {project.name}
+        </h3>
+        <ArrowUpRight
+          aria-hidden="true"
+          className="mt-3 size-5 text-white/70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
+        />
+      </div>
+    </>
+  );
   return (
     <Tilt className="h-full">
       <article className="group relative grid h-full overflow-hidden rounded-xl border border-border bg-surface shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-accent/60 hover:shadow-lg hover:[transform:perspective(1000px)_rotateX(2deg)_rotateY(-2deg)] md:grid-cols-2">
-        {/* Corner brackets + VIEW tag on hover (Agentware hover
-            language, 26 Nov 2026). The tag is a visual affordance;
-            the real link is "View case study" below. */}
+        {/* Corner brackets (Agentware hover language, 26 Nov 2026). */}
         <HoverBrackets />
-        <span
-          aria-hidden="true"
-          className="absolute right-4 top-4 z-10 rounded-full bg-lime px-2.5 py-1 font-mono text-[11px] font-bold tracking-wide text-navy opacity-0 transition-opacity duration-200 group-hover:opacity-100"
-        >
-          VIEW ↗
-        </span>
-        {/* Visual half — clicking it opens the LinkedIn post for
-            this project, or Haider's profile where there is no
-            post. The case-study link stays in the row below. */}
-        <a
-          href={project.imagePostUrl ?? profile.linkedin}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`View ${project.name} on LinkedIn`}
-          className="relative flex min-h-56 flex-col justify-end overflow-hidden bg-navy px-6 py-8 text-white sm:px-8 md:min-h-full"
-        >
-          {project.image ? (
-            <Image
-              src={project.image}
-              alt={project.imageAlt ?? `${project.name} dashboard`}
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              className="object-cover object-top transition-transform duration-300 group-hover:scale-105"
-            />
-          ) : (
-            <span
-              aria-hidden="true"
-              className="absolute left-6 top-8 flex size-14 items-center justify-center rounded-lg bg-accent text-xl font-bold tracking-tight text-on-accent sm:left-8"
-            >
-              {monogram(project.name)}
-            </span>
-          )}
-          {project.imageSource === "mockup" ? (
-            <span className="absolute left-4 top-4 z-10 rounded-full bg-black/70 px-2.5 py-1 text-xs font-semibold text-white">
-              Mockup
-            </span>
-          ) : null}
-          {project.image ? (
-            <div
-              aria-hidden="true"
-              // Dark enough for the white overlay text (context +
-              // name) to read on light screenshots too — UniGuide's
-              // light-blue image left the "PRESENTED AT SOFTEC '26"
-              // label unreadable against its own headline (live
-              // visual check, 26 Nov), because the old gradient was
-              // only black/10 at the top.
-              className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/60 to-black/35"
-            />
-          ) : null}
-          <div className="relative rounded-lg bg-navy px-4 py-3 shadow-lg">
-            <p className="text-xs font-semibold uppercase tracking-wide text-white/75">
-              {project.context}
-            </p>
-            <h3 className="mt-1 text-2xl font-semibold leading-tight tracking-tight">
-              {project.name}
-            </h3>
-            <ArrowUpRight
-              aria-hidden="true"
-              className="mt-3 size-5 text-white/70 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-white"
-            />
-          </div>
-        </a>
+        {/* Visual half — the image is the project's own LinkedIn
+            post where one exists (SocialApp, UniGuide); otherwise
+            it opens the case study, so the image never promises a
+            LinkedIn post that does not exist (1 Dec 2026). */}
+        {project.imagePostUrl ? (
+          <a
+            href={project.imagePostUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`View ${project.name} on LinkedIn`}
+            className={visualClassName}
+          >
+            {visualInner}
+          </a>
+        ) : (
+          <Link
+            href={`/projects/${project.slug}`}
+            aria-label={`View ${project.name} case study`}
+            className={visualClassName}
+          >
+            {visualInner}
+          </Link>
+        )}
         <div className="flex flex-1 flex-col p-6">
           <p className="flex-1 leading-relaxed text-muted">
             {project.shortDescription}
@@ -161,15 +183,21 @@ export function ProjectCard({ project }: { project: Project }) {
             {project.codeNote ? (
               <span className="text-xs text-muted">{project.codeNote}</span>
             ) : null}
-            <Link
-              href={project.imagePostUrl ?? profile.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent"
-            >
-              <LinkedinIcon className="size-4" />
-              LinkedIn
-            </Link>
+            {/* LinkedIn only where this project has its own post
+                (SocialApp, UniGuide). The other three have no post,
+                so no link — it used to fall back to the generic
+                profile, which read as the project's post (1 Dec 2026). */}
+            {project.imagePostUrl ? (
+              <Link
+                href={project.imagePostUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-muted transition-colors duration-200 hover:text-accent"
+              >
+                <LinkedinIcon className="size-4" />
+                LinkedIn
+              </Link>
+            ) : null}
           </div>
         </div>
       </article>
