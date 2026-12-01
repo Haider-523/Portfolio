@@ -13,6 +13,11 @@ import { siteUrl } from "@/lib/site";
  * Project detail pages — one static route per featured project.
  * Next 16: `params` is a Promise; await it (see
  * node_modules/next/dist/docs/01-app/03-api-reference/03-file-conventions/dynamic-routes.md).
+ *
+ * Known quirk (documented in the README): an unknown slug returns 200
+ * on the very first request after a cold server start, then 404 on
+ * repeat — Next.js 16 cacheComponents/PPR behaviour. Steady state is
+ * 404 via notFound() below; do not debug it as a routing bug.
  */
 export function generateStaticParams() {
   return featuredProjects.map((project) => ({ slug: project.slug }));

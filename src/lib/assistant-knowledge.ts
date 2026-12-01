@@ -139,7 +139,7 @@ export const knowledgeBase: KnowledgeChunk[] = [
   chunk(
     "certifications",
     "Licenses & Certifications",
-    `Haider Zaman has 18 licenses & certifications on LinkedIn, in LinkedIn order, all verified (re-audited 2026-11-17). ` +
+    `Haider Zaman has 18 licenses & certifications on LinkedIn, newest first, all verified (re-audited 2026-11-17). ` +
       certifications
         .map((c) => `${c.name} — ${c.issuer}${c.date ? `, ${c.date}` : ""}`)
         .join("; ") +

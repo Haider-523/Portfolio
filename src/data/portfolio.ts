@@ -47,7 +47,7 @@ export const profile = {
  * About page keeps the personal story (degree, teaching, contests).
  */
 export const heroIntro =
-  "I build tested backend systems for real clients — my salon management system passes 64/64 tests, and SocialApp and UniGuide both run on ASP.NET Core with SQL Server. I am a BSCS student at MNSUAM who also teaches programming to 20+ students and competes in ICPC, where my team took Silver and 5th in Pakistan. I am looking for junior .NET backend roles where I can ship production code.";
+  "I build tested backend systems — my salon management system passes 64/64 tests, and SocialApp and UniGuide both run on ASP.NET Core with SQL Server. I am a BSCS student at MNSUAM who also teaches programming to 20+ students and competes in ICPC, where my team took Silver and 5th in Pakistan. I am looking for junior .NET backend roles where I can ship production code.";
 
 /** Availability line — confirmed by Haider on 2026-11-17: keep as-is. */
 export const availabilityNote =
@@ -682,10 +682,9 @@ export const navLinks = [
 /**
  * Experience — exactly LinkedIn's 3 entries (re-audited live
  * 2026-11-17). The ICPC team lead role is not a LinkedIn entry; it
- * stays in About and Journey, not here. Note: Haider's resume lists
- * the instructor role as "Independent"; LinkedIn lists it under
- * Maktab e Qulaab — the page states both so the discrepancy is
- * visible.
+ * stays in About and Journey, not here. The instructor role is listed
+ * under Maktab e Qulaab on both the resume (rebuilt 2026-12-01) and
+ * LinkedIn.
  */
 export const experience = [
   {

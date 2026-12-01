@@ -9,9 +9,8 @@ import { competitions, experience, journey, profile } from "@/data/portfolio";
  * Experience page — exactly LinkedIn's 3 entries (re-audited
  * 2026-11-17): instructor (2024–Present), CodeAlpha .NET Developer
  * internship (Aug–Sep 2026), and Hussain Dental Surgery assistant
- * (Jun 2024 – Feb 2025). The instructor role is listed as
- * "Independent" on Haider's resume and under Maktab e Qulaab on
- * LinkedIn — both are stated here rather than silently picking one.
+ * (Jun 2024 – Feb 2025). The instructor role is listed under
+ * Maktab e Qulaab on both the resume (rebuilt 2026-12-01) and LinkedIn.
  */
 export function Experience() {
   return (
@@ -88,15 +87,6 @@ export function Experience() {
           ))}
         </ol>
       </div>
-      <Reveal delay={0.1}>
-        <p className="mt-12 text-sm leading-relaxed text-muted">
-          Note: Haider&apos;s resume lists the instructor role as Independent;
-          LinkedIn lists it under Maktab e Qulaab. The work described — teaching
-          Programming Fundamentals, OOP, Data Structures and basic Python to 20+
-          students — is the same in both.
-        </p>
-      </Reveal>
-
       <h2 className="mt-16 text-xl font-semibold tracking-tight text-navy">
         Milestones
       </h2>

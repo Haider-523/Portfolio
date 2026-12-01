@@ -247,6 +247,12 @@ export function ContactForm() {
         </p>
       ) : null}
 
+      <p className="mt-5 text-sm leading-relaxed text-muted">
+        Your message goes straight to Haider&apos;s email. If this is the
+        very first message sent through this form, he needs to click the
+        activation link in his inbox once before messages arrive.
+      </p>
+
       <Button
         type="submit"
         size="lg"

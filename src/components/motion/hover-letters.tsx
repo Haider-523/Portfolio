@@ -36,7 +36,7 @@ export function HoverLetters({
               {word.split("").map((ch, ci) => (
                 <span
                   key={ci}
-                  className="inline-block transition-all duration-200 ease-out hover:-translate-y-2 hover:-rotate-6 hover:text-lime"
+                  className="inline-block transition-all duration-200 ease-out hover:-translate-y-2 hover:-rotate-6 hover:text-lime-700"
                 >
                   {ch}
                 </span>
