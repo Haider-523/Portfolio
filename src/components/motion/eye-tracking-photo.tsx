@@ -6,13 +6,16 @@ import Image from "next/image";
 /**
  * EyeTrackingPhoto — hero photo whose pupils follow the cursor.
  *
- * How it works: two dark pupil discs sit exactly over the real
+ * How it works: two pupil discs sit exactly over the real
  * irises (positions measured on the 560x700 cutout, Dec 2026).
- * Each disc is slightly larger than the real iris (~12px at the
- * 400px display width vs ~8px for the iris), so it fully covers
- * it — when the disc shifts, the union of disc + real iris reads
- * as one pupil, never as a double pupil. A tiny white catchlight
- * rides inside each disc so the eye stays alive.
+ * Each disc is the SAME size as the real iris (~9px at the
+ * 400px display width) — the first version used a larger 12px
+ * disc and the live check showed it reading as cartoon googly
+ * eyes. Same-size + dark-on-dark means the union reads as one
+ * natural pupil when it shifts. The disc is a radial gradient
+ * (dark centre, brown edge) to mimic a real iris instead of a
+ * flat black dot. A tiny white catchlight rides inside each
+ * disc so the eye stays alive.
  *
  * ZERO DELAY, at Haider's word (4 Dec 2026): the transform is
  * written directly inside the mousemove handler — no rAF loop,
@@ -88,7 +91,7 @@ export function EyeTrackingPhoto() {
           ref={(el) => {
             anchors.current[i] = el;
           }}
-          className="pointer-events-none absolute z-10 aspect-square w-[3%]"
+          className="pointer-events-none absolute z-10 aspect-square w-[2.2%]"
           style={{
             left: eye.left,
             top: eye.top,
@@ -99,9 +102,13 @@ export function EyeTrackingPhoto() {
             ref={(el) => {
               pupils.current[i] = el;
             }}
-            className="relative h-full w-full rounded-full bg-[#171310]"
+            className="relative h-full w-full rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle at 50% 50%, #171310 55%, #4a3423 100%)",
+            }}
           >
-            <span className="absolute left-[18%] top-[16%] block h-[24%] w-[24%] rounded-full bg-white/90" />
+            <span className="absolute left-[18%] top-[16%] block h-[20%] w-[20%] rounded-full bg-white/90" />
           </div>
         </div>
       ))}
