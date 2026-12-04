@@ -30,6 +30,16 @@ import Image from "next/image";
  * Reduced motion: no listener, pupils stay centred (invisible,
  * they cover the real irises). Touch devices: no mousemove, so
  * the pupils stay centred too.
+ *
+ * 3D FACE (4 Dec 2026, Haider's word — "mera face hi 3D ho,
+ * kharab na ho"): the whole photo plane also tilts toward the
+ * cursor (max 7deg + 4px drift, perspective 1000px), written
+ * directly in the same mousemove handler — same zero-delay
+ * rule. The photo itself is NEVER edited: the real pixels stay
+ * exactly as they are, only the plane rotates, so the likeness
+ * cannot be spoiled. The hover scale stays on the outer wrapper
+ * (CSS), the tilt lives on the inner plane (JS) so the two never
+ * fight over one transform.
  */
 const EYES = [
   { left: "43.5%", top: "20.8%" },
@@ -43,12 +53,27 @@ const MAX_OFFSET = 3.5;
 export function EyeTrackingPhoto() {
   const anchors = useRef<Array<HTMLDivElement | null>>([]);
   const pupils = useRef<Array<HTMLDivElement | null>>([]);
+  const tiltRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       return;
     }
     const onMove = (e: MouseEvent) => {
+      // 3D face tilt: whole photo plane turns toward the cursor.
+      const tilt = tiltRef.current;
+      if (tilt) {
+        const r = tilt.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2);
+        const dy = e.clientY - (r.top + r.height / 2);
+        const d = Math.hypot(dx, dy) || 1;
+        const ry = Math.max(-7, Math.min(7, (dx / 200) * 7));
+        const rx = Math.max(-7, Math.min(7, (-dy / 200) * 7));
+        const off = Math.min(4, d * 0.02);
+        const tx = (dx / d) * off;
+        const ty = (dy / d) * off;
+        tilt.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
+      }
       for (let i = 0; i < anchors.current.length; i++) {
         const anchor = anchors.current[i];
         const pupil = pupils.current[i];
@@ -70,54 +95,61 @@ export function EyeTrackingPhoto() {
     };
     window.addEventListener("mousemove", onMove, { passive: true });
     const pupilsAtMount = pupils.current;
+    const tiltAtMount = tiltRef.current;
     return () => {
       window.removeEventListener("mousemove", onMove);
       for (const pupil of pupilsAtMount) {
         if (pupil) pupil.style.transform = "";
       }
+      if (tiltAtMount) tiltAtMount.style.transform = "";
     };
   }, []);
 
   return (
-    <div className="photo-shadow relative aspect-[4/5] w-full transition-transform duration-300 hover:scale-[1.02]">
-      <Image
-        src="/images/haider-zaman.png"
-        alt="Haider Zaman — .NET Backend Developer, Multan, Pakistan"
-        width={560}
-        height={700}
-        priority
-        quality={70}
-        sizes="(max-width: 768px) 400px, 400px"
-        className="h-full w-full object-cover object-top"
-      />
-      {EYES.map((eye, i) => (
-        <div
-          key={i}
-          aria-hidden="true"
-          ref={(el) => {
-            anchors.current[i] = el;
-          }}
-          className="pointer-events-none absolute z-10 aspect-square w-[2.2%]"
-          style={{
-            left: eye.left,
-            top: eye.top,
-            transform: "translate(-50%, -50%)",
-          }}
-        >
+    <div className="photo-shadow relative w-full transition-transform duration-300 hover:scale-[1.02]">
+      <div
+        ref={tiltRef}
+        className="relative aspect-[4/5] w-full will-change-transform"
+      >
+        <Image
+          src="/images/haider-zaman.png"
+          alt="Haider Zaman — .NET Backend Developer, Multan, Pakistan"
+          width={560}
+          height={700}
+          priority
+          quality={70}
+          sizes="(max-width: 768px) 400px, 400px"
+          className="h-full w-full object-cover object-top"
+        />
+        {EYES.map((eye, i) => (
           <div
+            key={i}
+            aria-hidden="true"
             ref={(el) => {
-              pupils.current[i] = el;
+              anchors.current[i] = el;
             }}
-            className="relative h-full w-full rounded-full"
+            className="pointer-events-none absolute z-10 aspect-square w-[2.2%]"
             style={{
-              background:
-                "radial-gradient(circle at 50% 50%, #171310 55%, #4a3423 100%)",
+              left: eye.left,
+              top: eye.top,
+              transform: "translate(-50%, -50%)",
             }}
           >
-            <span className="absolute left-[18%] top-[16%] block h-[20%] w-[20%] rounded-full bg-white/90" />
+            <div
+              ref={(el) => {
+                pupils.current[i] = el;
+              }}
+              className="relative h-full w-full rounded-full"
+              style={{
+                background:
+                  "radial-gradient(circle at 50% 50%, #171310 55%, #4a3423 100%)",
+              }}
+            >
+              <span className="absolute left-[18%] top-[16%] block h-[20%] w-[20%] rounded-full bg-white/90" />
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
   );
 }
