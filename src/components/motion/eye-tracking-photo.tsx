@@ -8,6 +8,12 @@ import Image from "next/image";
  *
  * How it works: two pupil discs sit exactly over the real
  * irises (positions measured on the 560x700 cutout, Dec 2026).
+ * Corrected 4 Dec 2026: the first measurement (iris bbox) put
+ * the centres ~1.1% too low, and the live check showed the
+ * discs sitting below the real eyes (double-pupil). Re-measured
+ * on a 4x crop of the eye band + point grounding, cross-checked
+ * against the first eye-centre points: left 43.5% / 20.8%,
+ * right 53.7% / 21.1%.
  * Each disc is the SAME size as the real iris (~9px at the
  * 400px display width) — the first version used a larger 12px
  * disc and the live check showed it reading as cartoon googly
@@ -26,8 +32,8 @@ import Image from "next/image";
  * the pupils stay centred too.
  */
 const EYES = [
-  { left: "43.2%", top: "22.0%" },
-  { left: "52.8%", top: "22.1%" },
+  { left: "43.5%", top: "20.8%" },
+  { left: "53.7%", top: "21.1%" },
 ] as const;
 
 // Max pupil travel, px at display size. The eye white gives ~7px
