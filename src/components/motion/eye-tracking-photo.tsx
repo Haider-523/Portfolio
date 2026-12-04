@@ -33,13 +33,16 @@ import Image from "next/image";
  *
  * 3D FACE (4 Dec 2026, Haider's word — "mera face hi 3D ho,
  * kharab na ho"): the whole photo plane also tilts toward the
- * cursor (max 7deg + 4px drift, perspective 1000px), written
- * directly in the same mousemove handler — same zero-delay
- * rule. The photo itself is NEVER edited: the real pixels stay
- * exactly as they are, only the plane rotates, so the likeness
- * cannot be spoiled. The hover scale stays on the outer wrapper
- * (CSS), the tilt lives on the inner plane (JS) so the two never
- * fight over one transform.
+ * cursor (max 12deg Y / 8deg X + 6px drift, perspective
+ * 1000px), written directly in the same mousemove handler —
+ * same zero-delay rule. Angles are normalised by half the
+ * viewport so the tilt varies smoothly across the whole screen
+ * instead of saturating near the photo. The photo itself is
+ * NEVER edited: the real pixels stay exactly as they are, only
+ * the plane rotates, so the likeness cannot be spoiled. The
+ * hover scale stays on the outer wrapper (CSS), the tilt lives
+ * on the inner plane (JS) so the two never fight over one
+ * transform.
  */
 const EYES = [
   { left: "43.5%", top: "20.8%" },
@@ -61,15 +64,28 @@ export function EyeTrackingPhoto() {
     }
     const onMove = (e: MouseEvent) => {
       // 3D face tilt: whole photo plane turns toward the cursor.
+      // Normalised by HALF the viewport (not a fixed 200px):
+      // the first version divided by 200, so the tilt saturated
+      // at +/-7deg whenever the cursor was >200px from the photo
+      // centre — i.e. almost everywhere on a 1920px screen — and
+      // moving the mouse changed nothing visible. Now the angle
+      // varies smoothly across the whole screen: centre of the
+      // screen reads ~4deg, edges read the full 12deg.
       const tilt = tiltRef.current;
       if (tilt) {
         const r = tilt.getBoundingClientRect();
         const dx = e.clientX - (r.left + r.width / 2);
         const dy = e.clientY - (r.top + r.height / 2);
         const d = Math.hypot(dx, dy) || 1;
-        const ry = Math.max(-7, Math.min(7, (dx / 200) * 7));
-        const rx = Math.max(-7, Math.min(7, (-dy / 200) * 7));
-        const off = Math.min(4, d * 0.02);
+        const ry = Math.max(
+          -12,
+          Math.min(12, (dx / (window.innerWidth / 2)) * 12),
+        );
+        const rx = Math.max(
+          -8,
+          Math.min(8, (-dy / (window.innerHeight / 2)) * 8),
+        );
+        const off = Math.min(6, d * 0.005);
         const tx = (dx / d) * off;
         const ty = (dy / d) * off;
         tilt.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
