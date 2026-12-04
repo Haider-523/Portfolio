@@ -1,9 +1,9 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/icons";
 import { HoverBrackets } from "@/components/motion/hover-brackets";
 import { HoverLetters } from "@/components/motion/hover-letters";
+import { EyeTrackingPhoto } from "@/components/motion/eye-tracking-photo";
 import { heroIntro, profile } from "@/data/portfolio";
 import { StatsGrid } from "@/components/sections/stats";
 import { Button } from "@/components/ui/button";
@@ -189,17 +189,10 @@ export function Hero() {
               30 Nov 2026 (320px -> 400px, plus a tighter crop:
               the person now fills ~83% of the frame instead of
               ~73%) — Haider's word both times, it still read as
-              too small relative to the page. */}
-          <Image
-            src="/images/haider-zaman.png"
-            alt="Haider Zaman — .NET Backend Developer, Multan, Pakistan"
-            width={560}
-            height={700}
-            priority
-            quality={70}
-            sizes="(max-width: 768px) 400px, 400px"
-            className="photo-shadow aspect-[4/5] w-full object-cover object-top transition-transform duration-300 hover:scale-[1.02]"
-          />
+              too small relative to the page. The photo itself is
+              EyeTrackingPhoto (4 Dec 2026, Haider's word): its
+              pupils follow the cursor with zero delay. */}
+          <EyeTrackingPhoto />
           <p className="mt-3 text-center text-sm font-medium text-navy">
             {profile.location} · Remote
           </p>

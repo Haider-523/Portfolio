@@ -1,0 +1,110 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import Image from "next/image";
+
+/**
+ * EyeTrackingPhoto — hero photo whose pupils follow the cursor.
+ *
+ * How it works: two dark pupil discs sit exactly over the real
+ * irises (positions measured on the 560x700 cutout, Dec 2026).
+ * Each disc is slightly larger than the real iris (~12px at the
+ * 400px display width vs ~8px for the iris), so it fully covers
+ * it — when the disc shifts, the union of disc + real iris reads
+ * as one pupil, never as a double pupil. A tiny white catchlight
+ * rides inside each disc so the eye stays alive.
+ *
+ * ZERO DELAY, at Haider's word (4 Dec 2026): the transform is
+ * written directly inside the mousemove handler — no rAF loop,
+ * no lerp, no CSS transition on the pupils. The assistant
+ * launcher's 0.15 lerp is deliberately NOT reused here.
+ * Reduced motion: no listener, pupils stay centred (invisible,
+ * they cover the real irises). Touch devices: no mousemove, so
+ * the pupils stay centred too.
+ */
+const EYES = [
+  { left: "43.2%", top: "22.0%" },
+  { left: "52.8%", top: "22.1%" },
+] as const;
+
+// Max pupil travel, px at display size. The eye white gives ~7px
+// of slack per side; 3.5px keeps the pupil inside the eye.
+const MAX_OFFSET = 3.5;
+
+export function EyeTrackingPhoto() {
+  const anchors = useRef<Array<HTMLDivElement | null>>([]);
+  const pupils = useRef<Array<HTMLDivElement | null>>([]);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      return;
+    }
+    const onMove = (e: MouseEvent) => {
+      for (let i = 0; i < anchors.current.length; i++) {
+        const anchor = anchors.current[i];
+        const pupil = pupils.current[i];
+        if (!anchor || !pupil) continue;
+        // Anchor rect (not the pupil's): once the pupil moves,
+        // its own rect moves too, which would feed back into the
+        // next calculation.
+        const r = anchor.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const cy = r.top + r.height / 2;
+        const dx = e.clientX - cx;
+        const dy = e.clientY - cy;
+        const d = Math.hypot(dx, dy) || 1;
+        // Full deflection once the cursor is ~175px away, less
+        // when it is close to the eye.
+        const off = Math.min(MAX_OFFSET, d * 0.02);
+        pupil.style.transform = `translate(${((dx / d) * off).toFixed(2)}px, ${((dy / d) * off).toFixed(2)}px)`;
+      }
+    };
+    window.addEventListener("mousemove", onMove, { passive: true });
+    const pupilsAtMount = pupils.current;
+    return () => {
+      window.removeEventListener("mousemove", onMove);
+      for (const pupil of pupilsAtMount) {
+        if (pupil) pupil.style.transform = "";
+      }
+    };
+  }, []);
+
+  return (
+    <div className="photo-shadow relative aspect-[4/5] w-full transition-transform duration-300 hover:scale-[1.02]">
+      <Image
+        src="/images/haider-zaman.png"
+        alt="Haider Zaman — .NET Backend Developer, Multan, Pakistan"
+        width={560}
+        height={700}
+        priority
+        quality={70}
+        sizes="(max-width: 768px) 400px, 400px"
+        className="h-full w-full object-cover object-top"
+      />
+      {EYES.map((eye, i) => (
+        <div
+          key={i}
+          aria-hidden="true"
+          ref={(el) => {
+            anchors.current[i] = el;
+          }}
+          className="pointer-events-none absolute z-10 aspect-square w-[3%]"
+          style={{
+            left: eye.left,
+            top: eye.top,
+            transform: "translate(-50%, -50%)",
+          }}
+        >
+          <div
+            ref={(el) => {
+              pupils.current[i] = el;
+            }}
+            className="relative h-full w-full rounded-full bg-[#171310]"
+          >
+            <span className="absolute left-[18%] top-[16%] block h-[24%] w-[24%] rounded-full bg-white/90" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
