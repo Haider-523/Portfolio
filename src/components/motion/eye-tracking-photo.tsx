@@ -33,16 +33,17 @@ import Image from "next/image";
  *
  * 3D FACE (4 Dec 2026, Haider's word — "mera face hi 3D ho,
  * kharab na ho"): the whole photo plane also tilts toward the
- * cursor (max 12deg Y / 8deg X + 6px drift, perspective
- * 1000px), written directly in the same mousemove handler —
+ * cursor (max 20deg Y / 10deg X + 10px drift, perspective
+ * 800px), written directly in the same mousemove handler —
  * same zero-delay rule. Angles are normalised by half the
  * viewport so the tilt varies smoothly across the whole screen
- * instead of saturating near the photo. The photo itself is
- * NEVER edited: the real pixels stay exactly as they are, only
- * the plane rotates, so the likeness cannot be spoiled. The
- * hover scale stays on the outer wrapper (CSS), the tilt lives
- * on the inner plane (JS) so the two never fight over one
- * transform.
+ * instead of saturating near the photo. 12deg was measurable
+ * but invisible (a flat plane only narrows ~2% at 12deg); 20deg
+ * is the visible end. The photo itself is NEVER edited: the
+ * real pixels stay exactly as they are, only the plane rotates,
+ * so the likeness cannot be spoiled. The hover scale stays on
+ * the outer wrapper (CSS), the tilt lives on the inner plane
+ * (JS) so the two never fight over one transform.
  */
 const EYES = [
   { left: "43.5%", top: "20.8%" },
@@ -68,9 +69,16 @@ export function EyeTrackingPhoto() {
       // the first version divided by 200, so the tilt saturated
       // at +/-7deg whenever the cursor was >200px from the photo
       // centre — i.e. almost everywhere on a 1920px screen — and
-      // moving the mouse changed nothing visible. Now the angle
-      // varies smoothly across the whole screen: centre of the
-      // screen reads ~4deg, edges read the full 12deg.
+      // moving the mouse changed nothing visible. The second
+      // version (max 12deg) was measurable but not visible: a
+      // flat 400px plane at 12deg only narrows ~2% (cos 12deg),
+      // so it reads as nothing. Now max 20deg Y / 10deg X with
+      // a closer perspective (800px) + 10px drift — ~6% narrower
+      // at the extremes plus a visible perspective gradient,
+      // clearly noticeable without looking warped. A flat photo
+      // can only tilt like a card, never turn like a real head
+      // (that needs a 3D model, which risks the likeness) —
+      // this is the visible end of what the real photo can do.
       const tilt = tiltRef.current;
       if (tilt) {
         const r = tilt.getBoundingClientRect();
@@ -78,17 +86,17 @@ export function EyeTrackingPhoto() {
         const dy = e.clientY - (r.top + r.height / 2);
         const d = Math.hypot(dx, dy) || 1;
         const ry = Math.max(
-          -12,
-          Math.min(12, (dx / (window.innerWidth / 2)) * 12),
+          -20,
+          Math.min(20, (dx / (window.innerWidth / 2)) * 20),
         );
         const rx = Math.max(
-          -8,
-          Math.min(8, (-dy / (window.innerHeight / 2)) * 8),
+          -10,
+          Math.min(10, (-dy / (window.innerHeight / 2)) * 10),
         );
-        const off = Math.min(6, d * 0.005);
+        const off = Math.min(10, d * 0.008);
         const tx = (dx / d) * off;
         const ty = (dy / d) * off;
-        tilt.style.transform = `perspective(1000px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
+        tilt.style.transform = `perspective(800px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px)`;
       }
       for (let i = 0; i < anchors.current.length; i++) {
         const anchor = anchors.current[i];
